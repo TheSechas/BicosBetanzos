@@ -163,9 +163,11 @@ if (!quieto) {
 }
 
 /* ---------- Scroll: cruzar la puerta y profundidad en las joyas ---------- */
-const paseo = document.getElementById('tienda'), pasos = $$('.paso', paseo), [p1, p2, p3] = $$('#plano img');
-/* La puerta dentro de la foto de la fachada (fracciones: izquierda, arriba, derecha, abajo) */
-const P = [.216, .405, .41, .93], foco = [.313, .66];
+const paseo = document.getElementById('tienda'), pasos = $$('.paso', paseo), [p1, p2, hoja, p3] = $$('#plano img');
+/* Esquinas del cristal de la puerta, en píxeles de la foto de la fachada (800 × 800):
+   arriba izq., arriba dcha., abajo dcha., abajo izq. Las bisagras están a la derecha.
+   Si se cambia la foto, hay que volver a medirlas. */
+const FOTO = 800, PUERTA = [[172, 322.5], [326.5, 320.5], [327.7, 737], [171.5, 735]], CENTRO = [249.5, 529];
 if (!quieto) {
   document.documentElement.classList.add('anda');
   const plano = document.getElementById('plano'), jo = $$('.joyas figure');
@@ -173,14 +175,29 @@ if (!quieto) {
     pend = false;
     const b = paseo.getBoundingClientRect(), alto = paseo.offsetHeight - innerHeight + 72, p = lim((72 - b.top) / alto);
     if (b.top < innerHeight && b.bottom > 0) {
-      const W = plano.clientWidth, H = plano.clientHeight, k = Math.max(W, H), ox = (W - k) / 2, oy = (H - k) / 2;
-      const s = mezcla(1, 3.1, tramo(p, .12, .6)), abre = tramo(p, .08, .26), lleno = tramo(p, .3, .6);
-      const fx = ox + foco[0] * k, fy = oy + foco[1] * k;
-      const X = v => fx + (ox + v * k - fx) * s, Y = v => fy + (oy + v * k - fy) * s;
-      const iz = mezcla(X(P[0]), 0, lleno), de = mezcla(X(P[2]), W, lleno), ar = mezcla(Y(P[1]), 0, lleno), ab = mezcla(Y(P[3]), H, lleno);
-      p1.style.transformOrigin = `${fx}px ${fy}px`; p1.style.transform = `scale(${s})`;
-      p2.style.clipPath = `inset(${Math.max(0, ar)}px ${Math.max(0, W - mezcla(iz, de, abre))}px ${Math.max(0, H - ab)}px ${Math.max(0, iz)}px)`;
-      p2.style.transform = `scale(${mezcla(1.28, 1, lleno)})`; p2.style.transformOrigin = `${fx}px ${fy}px`;
+      const W = plano.clientWidth, H = plano.clientHeight, k = Math.max(W, H) / FOTO, ox = (W - k * FOTO) / 2, oy = (H - k * FOTO) / 2;
+      /* de píxeles de la foto a píxeles del marco, sin zoom */
+      const base = PUERTA.map(([x, y]) => [ox + x * k, oy + y * k]), fx = ox + CENTRO[0] * k, fy = oy + CENTRO[1] * k;
+      const abre = tramo(p, .05, .3), u = tramo(p, .16, .64);
+      /* el zoom acaba justo cuando el hueco de la puerta llena el marco */
+      const s = Math.max(W / (152 * k), H / (408 * k)) ** u, cx = mezcla(fx, W / 2, u), cy = mezcla(fy, H / 2, u);
+      const tx = cx - fx * s, ty = cy - fy * s, zoom = `translate(${tx}px,${ty}px) scale(${s})`;
+      const q = base.map(([x, y]) => [tx + x * s, ty + y * s]);
+      p1.style.transform = zoom;
+      /* interior: se ve solo por el hueco exacto y siempre lo cubre */
+      const hueco = p2.parentElement; hueco.style.visibility = abre > 0 ? 'visible' : 'hidden';
+      hueco.style.clipPath = u >= 1 ? 'none' : `polygon(${q.map(([x, y]) => `${x}px ${y}px`).join(',')})`;
+      const L = Math.max(0, Math.min(q[0][0], q[3][0])), D = Math.min(W, Math.max(q[1][0], q[2][0])), A = Math.max(0, Math.min(q[0][1], q[1][1])), B = Math.min(H, Math.max(q[2][1], q[3][1]));
+      const z = Math.min(1, Math.max(mezcla(.6, 1, u), (D - L) / W * 1.02, (B - A) / H * 1.02));
+      const ix = lim(cx, D - z * W / 2, L + z * W / 2), iy = lim(cy, B - z * H / 2, A + z * H / 2);
+      p2.style.transform = `translate(${ix - z * W / 2}px,${iy - z * H / 2}px) scale(${z})`;
+      p2.style.filter = u < 1 ? `brightness(${mezcla(.5, 1, tramo(p, .12, .5))})` : 'none';
+      /* la hoja es el trozo de foto de la puerta, girando hacia dentro sobre sus bisagras */
+      const bx = (base[1][0] + base[2][0]) / 2;
+      hoja.style.visibility = abre > 0 && u < .9 ? 'visible' : 'hidden';
+      hoja.style.clipPath = `polygon(${base.map(([x, y]) => `${x}px ${y}px`).join(',')})`;
+      hoja.style.transform = `${zoom} translate(${bx}px,${fy}px) perspective(${620 * k}px) rotateY(${-84 * abre}deg) translate(${-bx}px,${-fy}px)`;
+      hoja.style.filter = `brightness(${1 - .4 * abre})`; hoja.style.opacity = 1 - tramo(u, .45, .85);
       const c = tramo(p, .7, .86);
       p3.style.clipPath = `polygon(0 0,${c * 130}% 0,${c * 130 - 30}% 100%,0 100%)`; p3.style.transform = `scale(${mezcla(1.15, 1, c)})`;
       const i = p < .3 ? 0 : p < .72 ? 1 : 2;
@@ -191,6 +208,54 @@ if (!quieto) {
   let pend = false; const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(recorrer); } };
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); recorrer();
   /* un recorrido de teclado o lector no debe quedarse sin textos */
+}
+
+/* ---------- Logo peonza ----------
+   El puntero roza el logo como un dedo una peonza: le contagia su velocidad.
+   Lento, gira lento; rápido, gira rápido. Luego el rozamiento la frena, cabecea y acaba de frente. */
+if (!quieto) {
+  const caja = document.getElementById('peonza'), giro = caja.firstElementChild, cara = giro.firstElementChild;
+  for (let i = 1; i <= 6; i++) { const c = cara.cloneNode(); c.style.transform = `translateZ(${-i}px)`; c.style.filter = i < 6 ? 'brightness(.62) saturate(1.6)' : ''; giro.append(c); }
+  cara.style.transform = 'none'; giro.style.transformOrigin = '50% 50% -3px';
+  const RADIO = 26, TOPE = 48;
+  let ang = 0, w = 0, fase = 0, gira = false, t0 = 0, antes = null;
+  const paso = t => {
+    const d = Math.min(.034, (t - t0) / 1000 || .016); t0 = t;
+    const v = Math.abs(w), sg = Math.sign(w) || 1;
+    /* lo que falta para volver a verse de frente, siempre hacia delante (el logo es simétrico, valen las dos caras) */
+    const falta = (Math.floor(sg * ang / Math.PI + 1e-6) + 1) * Math.PI - sg * ang;
+    w -= w * .42 * d + Math.sign(w) * Math.min(v, .7 * d);
+    /* casi parada: termina la media vuelta con suavidad, sin retroceder */
+    if (v < 2.4) w += (sg * Math.min(2.4, falta * 2.2 + .04) - w) * Math.min(1, 9 * d);
+    ang += w * d; fase += d * (3 + v * .22);
+    /* cabeceo de peonza: máximo a media velocidad, nada si va lanzada o quieta */
+    const cab = 15 * Math.min(1, v / 5) / (1 + (v / 14) ** 2);
+    giro.style.transform = `rotateX(${Math.sin(fase) * cab}deg) rotateZ(${Math.cos(fase) * cab * .7}deg) scale(${1 + Math.min(v, TOPE) / TOPE * .14}) rotateY(${ang}rad)`;
+    if (v < .12 && falta < .02) { ang = w = 0; gira = false; giro.style.transform = ''; return; }
+    requestAnimationFrame(paso);
+  };
+  const empujar = nueva => { w = lim(nueva, -TOPE, TOPE); if (!gira) { gira = true; t0 = performance.now(); requestAnimationFrame(paso); } };
+  addEventListener('pointermove', e => {
+    const b = caja.getBoundingClientRect(), a = antes; antes = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    if (!a) return;
+    const dt = (antes.t - a.t) / 1000; if (dt <= 0 || dt > .15) return;
+    /* se mira el tramo recorrido, no solo el punto: así una pasada muy rápida también cuenta */
+    const m = 6, dx = antes.x - a.x, dy = antes.y - a.y;
+    let e0 = 0, e1 = 1;
+    for (const [o, r, lo, hi] of [[a.x, dx, b.left - m, b.right + m], [a.y, dy, b.top - m, b.bottom + m]]) {
+      if (!r) { if (o < lo || o > hi) return; continue; }
+      const i = (lo - o) / r, f = (hi - o) / r; e0 = Math.max(e0, Math.min(i, f)); e1 = Math.min(e1, Math.max(i, f));
+    }
+    if (e0 > e1) return;
+    const roce = Math.abs(dx) * (e1 - e0), obj = lim(dx / dt / RADIO, -TOPE, TOPE);
+    /* cuanto más trecho toca, más agarra; nunca frena una peonza que ya va más rápida en ese sentido */
+    if (Math.sign(obj) === Math.sign(w) && Math.abs(w) > Math.abs(obj)) return;
+    empujar(w + (obj - w) * (1 - Math.exp(-roce / 9)));
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => antes = null);
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') antes = null; });
+  /* en el móvil, un toque también la lanza */
+  caja.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { antes = null; empujar(w + 16); } });
 }
 
 /* ---------- Detalles ---------- */
