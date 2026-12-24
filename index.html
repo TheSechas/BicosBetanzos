@@ -1,11 +1,175 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=HTML/index.html">
-  <title>Bicos Betanzos</title>
+<meta charset="utf-8">
+<title>Bicos Betanzos</title>
+<meta name="claude:search" content="Web de una boutique de moda, bolsos y joyas para mujer en Betanzos. Se recorre la colección por categorías, se guardan prendas en una selección y se consulta a la tienda por WhatsApp o correo. Portada inspirada en una fachada morada con escaparates, tonos violeta y azul hielo. Tienda de ropa, catálogo, lookbook, landing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Boutique de moda, bolsos y joyas en Betanzos (A Coruña). Descubre la colección, guarda lo que te guste y pregúntanos por tu talla.">
+<meta name="theme-color" content="#2a1250">
+<meta property="og:title" content="Bicos Betanzos. Moda y joyas">
+<meta property="og:description" content="Boutique de moda, bolsos y joyas en Betanzos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://thesechas.github.io/BicosBetanzos/web/img/og.jpg">
+<link rel="icon" href="web/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="web/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/css/estilo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"Bicos Betanzos","telephone":["+34600430448","+34981770890"],"email":"bicosbetanzos.es@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Av. Jesús García Naveira, 1","postalCode":"15319","addressLocality":"Betanzos","addressRegion":"A Coruña","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":43.2785336,"longitude":-8.2110196},"sameAs":["https://www.instagram.com/bicos_betanzos/"]}
+</script>
 </head>
 <body>
-  <a href="HTML/index.html">Entrar en Bicos Betanzos</a>
+<a class="salto" href="#coleccion">Saltar a la colección</a>
+
+<header class="cornisa" id="inicio">
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Principal">
+    <a href="#coleccion">Colección</a>
+    <a href="#joyas">Joyas</a>
+    <a href="#ocasiones">Ocasiones</a>
+    <a href="#tienda">La tienda</a>
+    <a href="#visita">Visítanos</a>
+  </nav>
+  <a class="marca" href="#inicio" aria-label="Bicos Betanzos, inicio"><img src="web/img/logo-ice.svg" alt=""><span>bicos</span></a>
+  <button class="sel-btn" id="sel-btn">Mi selección <b id="sel-n">0</b></button>
+</header>
+
+<main>
+<section class="fachada" aria-label="Portada">
+  <a class="luna izq" href="#joyas"><img src="web/img/accesorio1.webp" alt="Mujer de perfil con un gran pendiente dorado en forma de ojo"><span>Ver las joyas</span></a>
+  <div class="puerta">
+    <h1>Moda y joyas con nombre de beso</h1>
+    <p>«Bico» es beso en gallego. En Betanzos es también una boutique morada donde te ayudan a encontrar la prenda que te sienta bien.</p>
+    <div class="acciones">
+      <a class="btn claro" href="#coleccion">Ver la colección</a>
+      <a class="btn linea" href="#visita">Cómo llegar</a>
+    </div>
+  </div>
+  <a class="luna der" href="#coleccion"><img src="web/img/vestido.webp" alt="Mujer con conjunto azul de chaleco y pantalón"><span>Ver la ropa</span></a>
+  <div class="zocalo">
+    <p id="estado">Lunes a sábado</p>
+    <p>Av. Jesús García Naveira, 1, Betanzos</p>
+    <p><a href="tel:+34600430448">600 43 04 48</a></p>
+  </div>
+</section>
+
+<section class="coleccion" id="coleccion">
+  <div class="cab">
+    <h2>La colección</h2>
+    <p>Guarda lo que te guste y pregúntanos por talla, color y precio. Te respondemos desde la tienda.</p>
+  </div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+  <ul class="rejilla" id="rejilla"></ul>
+  <p class="nota">Imágenes orientativas. Las prendas cambian cada temporada y la disponibilidad se confirma en tienda.</p>
+</section>
+
+<section class="joyas" id="joyas">
+  <figure class="j1"><img src="web/img/anillos.webp" loading="lazy" alt="Manos con anillos de plata y un colgante sobre una blusa calada"></figure>
+  <div class="j-txt">
+    <h2>El detalle que cambia todo lo demás</h2>
+    <p>Un anillo con carácter, unos pendientes largos, un collar que levanta una camisa blanca. En la vitrina tienes piezas para regalar y para quedártelas.</p>
+    <p>Trae la prenda con la que quieres combinarlas y las probamos juntas.</p>
+    <button class="btn claro" data-ir="Joyas y complementos">Ver joyas y complementos</button>
+  </div>
+  <figure class="j2"><img src="web/img/accesorio4.webp" loading="lazy" alt="Mujer con pendientes largos de flecos y pinza en el pelo"></figure>
+  <figure class="j3"><img src="web/img/accesorio2.webp" loading="lazy" alt="Recogido sujeto con un pasador dorado"></figure>
+</section>
+
+<section class="ocasiones" id="ocasiones">
+  <div class="o-txt">
+    <h2>¿Para qué te vistes?</h2>
+    <div class="o-tabs" id="o-tabs" role="tablist" aria-label="Ocasión"></div>
+    <div id="o-panel" role="tabpanel" tabindex="0">
+      <h3 id="o-tit"></h3>
+      <p id="o-desc"></p>
+      <ul id="o-piezas"></ul>
+      <button class="btn oscuro" id="o-add">Guardar el conjunto</button>
+    </div>
+  </div>
+  <div class="o-img" id="o-img"></div>
+</section>
+
+<section class="tienda" id="tienda">
+  <figure class="t1"><img src="web/img/tienda.webp" loading="lazy" alt="Fachada morada de Bicos en Betanzos, con escaparates a ambos lados de la puerta"></figure>
+  <div class="t-txt">
+    <h2>La tienda morada de la esquina</h2>
+    <p>Es pequeña y está muy aprovechada: abrigos, vaqueros, vestidos, punto, bolsos, zapatos y joyas. Hay ropa de todas las tallas y alguien que te aconseja con sinceridad.</p>
+    <ul class="serv">
+      <li>Accesible en silla de ruedas</li>
+      <li>Pago con tarjeta</li>
+      <li>Wifi en la tienda</li>
+    </ul>
+  </div>
+  <figure class="t2"><img src="web/img/tienda3.webp" loading="lazy" alt="Escaparate de verano con conjuntos rojos y blancos, collares y capazos"></figure>
+  <figure class="t3"><img src="web/img/tienda4.webp" loading="lazy" alt="Escaparate con gabardina, cazadora vaquera, bolsos y flores azules"></figure>
+</section>
+
+<section class="opiniones" id="opiniones">
+  <div class="nota-g">
+    <strong>4,5</strong>
+    <p>de 5 en Google,<br>con 8 opiniones</p>
+  </div>
+  <blockquote class="grande"><p>La mejor tienda de todo Betanzos, te aconsejan muy bien, la chica es encantadora.</p><cite>Alejandra Martínez García</cite></blockquote>
+  <blockquote><p>Excelente asesora!!!!</p><cite>Marisol Lagares</cite></blockquote>
+  <blockquote><p>Buena tienda en betanzos</p><cite>Jose Losa Muñoz</cite></blockquote>
+  <a class="btn oscuro" href="https://search.google.com/local/writereview?placeid=ChIJr_LmgDptLg0RHhb9u9bzjds" rel="noopener">Dejar una opinión en Google</a>
+</section>
+
+<section class="visita" id="visita">
+  <div class="v-dir">
+    <h2>Ven a vernos</h2>
+    <address>Av. Jesús García Naveira, 1<br>15319 Betanzos, A Coruña</address>
+    <a class="btn claro" href="https://maps.google.com/?q=Bicos+Betanzos,+Av.+Jes%C3%BAs+Garc%C3%ADa+Naveira+1,+15319+Betanzos" rel="noopener">Abrir en Google Maps</a>
+  </div>
+  <div class="v-hor">
+    <h3>Horario</h3>
+    <dl id="horario"></dl>
+  </div>
+  <div class="v-con">
+    <h3>Contacto</h3>
+    <ul>
+      <li><a href="https://wa.me/34600430448" rel="noopener">WhatsApp 600 43 04 48</a></li>
+      <li><a href="tel:+34981770890">Teléfono 981 77 08 90</a></li>
+      <li><a href="mailto:bicosbetanzos.es@gmail.com">bicosbetanzos.es@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/bicos_betanzos/" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/p/Bicos-Betanzos-100054347898799/" rel="noopener">Facebook</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="petalos" role="img" aria-label="Logotipo de Bicos sobre pétalos morados"></div>
+  <p>© <span id="anio">2026</span> Bicos Betanzos</p>
+</footer>
+
+<dialog class="ficha" id="ficha" aria-labelledby="f-nom">
+  <img id="f-img" alt="">
+  <div>
+    <h2 id="f-nom"></h2>
+    <p id="f-desc"></p>
+    <p class="peq">Pregúntanos por talla, color y precio.</p>
+    <button class="btn oscuro" id="f-add"></button>
+    <button class="btn borde" data-cerrar>Seguir mirando</button>
+  </div>
+</dialog>
+
+<dialog class="cajon" id="cajon" aria-labelledby="c-tit">
+  <div class="c-cab"><h2 id="c-tit">Mi selección</h2><button class="cerrar" data-cerrar>Cerrar</button></div>
+  <ul id="c-lista"></ul>
+  <p id="c-vacio">Todavía no has guardado nada. Pulsa «Guardar» en las prendas que te gusten y aparecerán aquí.</p>
+  <div id="c-pie">
+    <label for="c-nota">Tu talla o cualquier duda</label>
+    <textarea id="c-nota" rows="3" placeholder="Uso una 40. ¿Lo tenéis en otro color?"></textarea>
+    <a class="btn oscuro" id="c-wa" rel="noopener">Preguntar por WhatsApp</a>
+    <a class="btn borde" id="c-mail">Preguntar por correo</a>
+    <button class="vaciar" id="c-vaciar">Vaciar la selección</button>
+  </div>
+</dialog>
+<p class="oculto" id="aviso" role="status"></p>
+
+<script src="web/js/datos.js"></script>
+<script src="web/js/app.js"></script>
 </body>
 </html>
